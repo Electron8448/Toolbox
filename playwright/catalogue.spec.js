@@ -9,6 +9,7 @@ const png = Buffer.from(
 );
 
 const examples = {
+  'maths-solver': {input:{problem:'32 ) 2,528'}, output:/Answer: 79/},
   'fraction-calculator': { input: { first: '1/2', second: '1/4' }, output: /3\/4/ },
   'fraction-to-decimal-converter': { input: { value: '1/4' }, output: '0.25' },
   'fraction-to-percentage-converter': { input: { value: '1/4' }, output: '25%' },

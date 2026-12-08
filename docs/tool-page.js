@@ -29,6 +29,10 @@ export function standardPage(tool, breadcrumbs) {
       ${tool.fields.map(control).join('')}
       <p class="error" role="alert"></p>
       <div class="actions"><button class="primary">${tool.action??'Run tool'}</button><button class="secondary" type="reset">Reset</button></div>
+      ${tool.examples ? `<div class="tool-examples" role="group" aria-label="Try an example">
+        <h2>Try an example</h2><div class="actions">${tool.examples.values.map(value =>
+          `<button class="secondary" type="button" data-example="${escape(value)}">${escape(value)}</button>`).join('')}</div>
+      </div>` : ''}
     </form>
     <section class="panel standard-result" aria-labelledby="standard-result-title" hidden>
       <h2 id="standard-result-title">${tool.records?'Saved entries':'Result'}</h2>
@@ -67,6 +71,12 @@ export function bindStandard(tool) {
     dispose=()=>{};
     details.replaceChildren();
     result.hidden=true;
+  }
+  for (const button of form.querySelectorAll('[data-example]')) {
+    button.addEventListener('click', () => {
+      form.elements.namedItem(tool.examples.field).value = button.dataset.example;
+      form.requestSubmit();
+    });
   }
   form.addEventListener('change', updateFields);
   form.addEventListener('input', clear);

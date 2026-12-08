@@ -520,3 +520,7 @@ a:hover .arrow { transform: translate(2px, -2px); }
 .readme-content table { display: block; overflow: auto; border-collapse: collapse; }
 .readme-content :is(th,td) { border: 1px solid var(--line); padding: 6px 9px; text-align: left; }
 .code-editor-form .editor-fallback[hidden] { display: none; }
+
+.tool-examples { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.tool-examples h2 { font-size: 1rem; letter-spacing: -.02em; }
+.tool-examples .actions { margin-top: 10px; }

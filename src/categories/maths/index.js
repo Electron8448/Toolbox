@@ -1,3 +1,4 @@
+import arithmetic from './arithmetic/index.js';
 import geometry from './geometry/index.js';
 import percentages from './percentages/index.js';
 import algebra from './algebra/index.js';
@@ -9,5 +10,5 @@ export default {
   icon: '÷',
   theme: 'maths',
   description: 'Useful mathematical tools for calculations and problem-solving.',
-  groups: [fractions, percentages, algebra, geometry]
+  groups: [arithmetic, fractions, percentages, algebra, geometry]
 };

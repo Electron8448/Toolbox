@@ -10,7 +10,7 @@
   · <a href="GITHUB-PAGES.md">Publish to GitHub Pages</a>
 </p>
 
-<p align="center"><strong>13 categories</strong> · <strong>56 subcategories</strong> · <strong>163 tools</strong></p>
+<p align="center"><strong>13 categories</strong> · <strong>57 subcategories</strong> · <strong>164 tools</strong></p>
 
 > To publish the website on GitHub Pages, follow the [branch deployment setup](GITHUB-PAGES.md).
 
@@ -42,6 +42,9 @@ Expand a category to browse its subcategories and tools.
 
 <details>
 <summary><strong>Maths</strong></summary>
+
+- **Arithmetic**
+  - Maths Solver
 
 - **Fractions**
   - Fraction Simplifier
