@@ -1,5 +1,61 @@
 # Supabase setup for Toolbox
 
+## Quick setup checklist
+
+1. Create your project at [Supabase Dashboard](https://supabase.com/dashboard).
+2. Add the public project URL and publishable key to the configuration file below.
+3. Run [supabase/schema.sql](supabase/schema.sql) in your project's SQL Editor.
+4. Connect Resend for email delivery using the instructions below.
+5. Set the email templates to display the code, enable Google if wanted, and add redirect URLs.
+6. Rebuild and publish, then complete the verification checklist at the end.
+
+## Connect Resend for sign-in emails
+
+Supabase creates and verifies the random code; Resend delivers the email. Use SMTP for this integration. No Resend client library or separate email endpoint is needed in Toolbox.
+
+1. Open [Resend Domains](https://resend.com/domains), add a domain you own, and enter the DNS records Resend supplies at your DNS provider. Wait until Resend reports it verified. Use your own verified domain for the sender address.
+2. Create a key at [Resend API Keys](https://resend.com/api-keys). Keep it private.
+3. In [Supabase Dashboard](https://supabase.com/dashboard), select the project → Authentication → Email (under Notifications) → SMTP Settings. Enable custom SMTP.
+4. Enter these values and save:
+
+| Setting | Value |
+| --- | --- |
+| Sender email | An address on your verified domain, e.g. accounts@your-domain.com |
+| Sender name | Toolbox |
+| Host | smtp.resend.com |
+| Port | 465 |
+| Username | resend |
+| Password | Your Resend API key |
+
+Follow [Resend's official Supabase SMTP guide](https://resend.com/docs/send-with-supabase-smtp) if dashboard labels change. A [native integration](https://supabase.com/partners/catalog/resend) is also available; use either the integration or manual SMTP configuration.
+
+The Resend API key belongs only in Supabase's SMTP password field. Never put it in supabase-config.js, GitHub Pages, source code, or a commit. Google secrets likewise stay in the Supabase provider settings. Only the Supabase URL and publishable key belong in Toolbox.
+
+After saving SMTP settings, update the code templates in the Email codes section. Open Toolbox → menu → Account & settings, enter your address and request a code. Check [Resend Emails](https://resend.com/emails) for delivery status and Supabase Authentication logs for authentication errors. Enter the most recently received code in Toolbox.
+
+## Finding Account & settings
+
+Open the hamburger menu at the top left. Account & settings appears directly below Home, above Categories. The Guest/account summary at the bottom is intentionally unclickable.
+
+Direct local link: [Account & settings](http://127.0.0.1:3000/account). Published link after deploying this build: [Toolbox account](https://electron8448.github.io/Toolbox/account/).
+
+If the link is missing, refresh with Ctrl+Shift+R and confirm you are running the updated project. A previous installed desktop app needs the new installer or a published update. A GitHub Pages site needs the regenerated docs/dist build deployed; editing src alone does not update the published site. The link remains visible even when keys are blank.
+
+## Troubleshooting email and sync
+
+| Symptom | Check |
+| --- | --- |
+| Sign-in buttons disabled | Add both public configuration values and rebuild the deployed copy. |
+| Email contains a link instead of a code | Include {{ .Token }} in Magic Link and the relevant signup email template. |
+| No email arrives | Verify the sender domain, SMTP password, spam folder and Resend delivery logs. Check Supabase rate limits before requesting again. |
+| Code rejected | Use the latest code, check its expiry in Supabase, and keep the same email address. |
+| Google redirect rejected | Match the Supabase redirect allow list and Google's callback exactly. |
+| Login succeeds but sync fails | Run schema.sql; check table policies and the account page's sync status. |
+| Only team members receive email | Confirm custom SMTP is saved; Supabase's default sender restricts recipients. |
+
+See [Supabase SMTP documentation](https://supabase.com/docs/guides/auth/auth-smtp) and [authentication rate limits](https://supabase.com/docs/guides/auth/rate-limits). Avoid repeatedly requesting codes while investigating a delivery error.
+
+
 ## Add your public project values
 
 Edit src/supabase-config.js in each project you publish:

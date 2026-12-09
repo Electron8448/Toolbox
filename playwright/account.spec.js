@@ -7,6 +7,10 @@ test('sidebar opens account settings and displays a read-only account summary', 
   await page.goto('/');
   await page.getByRole('button',{name:'Open menu'}).click();
   const sidebar=page.getByRole('dialog',{name:'Navigation'});
+  await expect(sidebar.locator('nav > a').nth(1)).toHaveText('Account & settings');
+  const accountBounds=await sidebar.getByRole('link',{name:'Account & settings',exact:true}).boundingBox();
+  const categoriesBounds=await sidebar.locator('.nav-label').boundingBox();
+  expect(accountBounds.y).toBeLessThan(categoriesBounds.y);
   const summary=sidebar.getByRole('region',{name:'Current account'});
   await expect(summary).toContainText('Guest');
   await expect(summary.locator('a,button,[tabindex]')).toHaveCount(0);
