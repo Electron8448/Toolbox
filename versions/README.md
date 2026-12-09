@@ -1,5 +1,16 @@
 # Toolbox website versions
 
+## 1.3.2 — 9 December 2026
+
+- Removed accounts, authentication and cloud sync. Saved tools work locally.
+
+
+## 1.3.1 — 9 December 2026
+
+- Replaced email-code login with Apple, Azure (Microsoft) and Google OAuth.
+- Added provider setup, safe schema migration and optional destructive storage-reset instructions in SUPABASE.md.
+
+
 ## 1.3.0
 
 Prepared on 9 December 2026.

@@ -1,4 +1,4 @@
-import { documents, subscribeDocuments, progressStore, progressKey } from './cloud-store.js';
+import { documents, subscribeDocuments, progressStore, progressKey } from './local-store.js';
 function button(label, action) {
   const control=document.createElement('button');
   control.type='button';

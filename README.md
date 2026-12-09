@@ -14,9 +14,6 @@
 
 > To publish the website on GitHub Pages, follow the [branch deployment setup](GITHUB-PAGES.md).
 
-## Accounts and saved data
-
-Open **Account & settings** in the sidebar to sign in with Google or an emailed code. Add your public project values in src/supabase-config.js and run the provided SQL in your Supabase project. See [SUPABASE.md](SUPABASE.md) for the exact key locations, email template, Google setup and deployment steps.
 
 ## What you can do
 

@@ -528,26 +528,3 @@ a:hover .arrow { transform: translate(2px, -2px); }
 .sidebar[open] { display: flex; flex-direction: column; }
 .sidebar-top { flex: none; }
 .sidebar nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 12px; }
-.sidebar-account { display: flex; align-items: center; gap: 11px; flex: none; padding: 16px 0 2px; border-top: 1px solid var(--line); }
-.sidebar-account > div { min-width: 0; }
-.sidebar-account strong, .sidebar-account small { display: block; overflow-wrap: anywhere; }
-.sidebar-account strong { font-size: .92rem; }
-.sidebar-account small { margin-top: 4px; color: var(--muted); font-size: .78rem; line-height: 1.4; }
-#account-avatar { flex: none; display: grid; place-items: center; width: 38px; height: 38px; background: var(--brand-tint); color: var(--brand-dark); border-radius: 50%; font-weight: 800; }
-.account-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
-.account-layout [hidden] { display: none !important; }
-.account-layout h2 { font-size: 1.35rem; }
-.account-intro, .account-data p, .account-identity, .account-code-address { color: var(--muted); line-height: 1.6; margin-top: 12px; }
-.account-google { width: 100%; margin-top: 20px; }
-.account-divider { display: flex; align-items: center; gap: 12px; color: var(--muted); margin: 20px 0; font-size: .85rem; }
-.account-divider::before, .account-divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
-.account-checkbox { display: flex; gap: 9px; align-items: start; margin-top: 18px; font-size: .93rem; line-height: 1.5; }
-.account-checkbox input { margin-top: 5px; accent-color: var(--brand); }
-.account-profile form { margin-top: 18px; }
-.account-message { margin-top: 20px; line-height: 1.5; }
-.account-setup { margin-top: 14px; color: var(--muted); line-height: 1.5; }
-.account-setup:empty { margin: 0; }
-.account-layout button:disabled { cursor: wait; opacity: .55; }
-.account-code .field { margin-top: 16px; }
-.account-sync-status { font-weight: 650; }
-@media (max-width: 680px) { .account-layout { grid-template-columns: 1fr; } }

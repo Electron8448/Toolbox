@@ -1,0 +1,86 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.20.0
+2 info using node@v26.12.1
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\bradl\Documents\Toolbox\.npmrc
+5 silly config load:file:C:\Users\bradl\.npmrc
+6 silly config load:file:C:\Users\bradl\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm uninstall @supabase/supabase-js esbuild
+8 verbose argv "uninstall" "--save-dev" "@supabase/supabase-js" "esbuild" "--ignore-scripts" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\bradl\Documents\Toolbox\.npm-cache\_logs\2026-12-09T17_13_55_093Z-
+10 verbose logfile C:\Users\bradl\Documents\Toolbox\.npm-cache\_logs\2026-12-09T17_13_55_093Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4395630592 maxSize:1098907648 maxEntrySize:549453824
+13 silly idealTree buildDeps
+14 silly reify mark retired [
+14 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@esbuild\\win32-x64'
+14 silly reify ]
+15 silly reify mark retired [
+15 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\auth-js'
+15 silly reify ]
+16 silly reify mark retired [
+16 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\functions-js'
+16 silly reify ]
+17 silly reify mark retired [
+17 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\phoenix'
+17 silly reify ]
+18 silly reify mark retired [
+18 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\postgrest-js'
+18 silly reify ]
+19 silly reify mark retired [
+19 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\realtime-js'
+19 silly reify ]
+20 silly reify mark retired [
+20 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\storage-js'
+20 silly reify ]
+21 silly reify mark retired [
+21 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\supabase-js'
+21 silly reify ]
+22 silly reify mark retired [
+22 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\esbuild',
+22 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\esbuild',
+22 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\esbuild.cmd',
+22 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\esbuild.ps1'
+22 silly reify ]
+23 silly reify mark retired [ 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\iceberg-js' ]
+24 silly reify mark retired [ 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\tslib' ]
+25 silly reify moves {
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@esbuild\\win32-x64': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@esbuild\\.win32-x64-aDS28Hh9',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\auth-js': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\.auth-js-YhBDHyOd',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\functions-js': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\.functions-js-QyAmRciD',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\phoenix': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\.phoenix-OaZc1FJK',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\postgrest-js': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\.postgrest-js-sx54CxlB',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\realtime-js': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\.realtime-js-IkRyDhsw',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\storage-js': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\.storage-js-gZgUk9vK',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\supabase-js': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\@supabase\\.supabase-js-k8KYxT3l',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\esbuild': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.esbuild-mVSAFkM2',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\esbuild': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\.esbuild-2I6dG1Sz',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\esbuild.cmd': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\.esbuild.cmd-cJOk7ifH',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\esbuild.ps1': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.bin\\.esbuild.ps1-BIOGWZkg',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\iceberg-js': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.iceberg-js-XJxyZqgW',
+25 silly reify   'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\tslib': 'C:\\Users\\bradl\\Documents\\Toolbox\\node_modules\\.tslib-Unj2a0xD'
+25 silly reify }
+26 silly audit bulk request {
+26 silly audit   '@playwright/test': [ '1.65.1' ],
+26 silly audit   playwright: [ '1.65.1' ],
+26 silly audit   'playwright-core': [ '1.65.1' ]
+26 silly audit }
+27 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 350ms
+28 silly audit report {}
+29 silly REMOVE node_modules/tslib
+30 silly REMOVE node_modules/iceberg-js
+31 silly REMOVE node_modules/esbuild
+32 silly REMOVE node_modules/@supabase/supabase-js
+33 silly REMOVE node_modules/@supabase/storage-js
+34 silly REMOVE node_modules/@supabase/realtime-js
+35 silly REMOVE node_modules/@supabase/postgrest-js
+36 silly REMOVE node_modules/@supabase/phoenix
+37 silly REMOVE node_modules/@supabase/functions-js
+38 silly REMOVE node_modules/@supabase/auth-js
+39 silly REMOVE node_modules/@esbuild/win32-x64
+40 verbose cwd C:\Users\bradl\Documents\Toolbox
+41 verbose os Windows_NT 10.0.26300
+42 verbose node v26.12.1
+43 verbose npm  v11.20.0
+44 verbose exit 0
+45 info ok
