@@ -1,3 +1,4 @@
+import { documents, subscribeDocuments, progressStore, progressKey } from './cloud-store.js';
 function button(label, action) {
   const control=document.createElement('button');
   control.type='button';
@@ -55,17 +56,48 @@ function timer(target,config,write) {
   return ()=>clearInterval(interval);
 }
 function quiz(target,questions) {
+  let saved;
+  let restoring=false;
+  let pending=false;
+  function persist() {
+    if(!saved){pending=true;return;}
+    if (!restoring) {
+      try {saved.save({answers:questions.map(([question],index)=>[question,inputs[index].value])});}
+      catch {score.textContent='Progress could not be saved on this device.';}
+    }
+  }
+  function restore() {
+    if (!saved || !target.isConnected) return;
+    restoring=true;
+    const progress=saved.read();
+    const answersByQuestion=new Map((progress?.answers ?? []).filter(Array.isArray));
+    const answers=questions.map(([question])=>String(answersByQuestion.get(question) ?? ''));
+    if (JSON.stringify(inputs.map(input=>input.value))===JSON.stringify(answers)) {restoring=false;return;}
+    inputs.forEach((input,index)=>{input.value=answers[index];input.removeAttribute('aria-invalid');});
+    score.textContent='';
+    restoring=false;
+  }
   const inputs=questions.map(([question],index)=>{
     const label=node('label',(index+1)+'. '+question);
     const input=node('input');input.type='text';input.autocomplete='off';
+    input.addEventListener('input',persist);
     label.append(input);target.append(label);return input;
   });
   const score=node('p');score.setAttribute('role','status');
   target.append(button('Check answers',()=>{
+    persist();
     const normal=value=>value.trim().toLowerCase().replace(/\s+/g,' ');
     score.textContent=inputs.filter((input,index)=>normal(input.value)===normal(questions[index][1])).length+' / '+questions.length+' correct';
     inputs.forEach((input,index)=>input.setAttribute('aria-invalid',String(normal(input.value)!==normal(questions[index][1]))));
   }),score);
+  const unsubscribe=subscribeDocuments(restore);
+  void progressKey('quiz',[...questions].sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))).then(key=>{
+    if (!target.isConnected) return;
+    saved=progressStore(key);
+    if(pending)persist();
+    else restore();
+  });
+  return unsubscribe;
 }
 function wheel(target,{values,winner}) {
   const colours=['#086456','#d69a3d','#b96547','#47748c','#819657'];
@@ -101,8 +133,15 @@ export function showDetails(target,result,write) {
   if(result.table)append(table(result.table));
   if(result.cards)for(const [question,answer] of result.cards){
     const card=node('details');card.append(node('summary',question),node('p',answer));append(card);
+    let saved;
+    let restoring=false;
+    const restore=()=>{if(saved && target.isConnected){restoring=true;card.open=Boolean(saved.read()?.open);queueMicrotask(()=>{restoring=false;});}};
+    card.addEventListener('toggle',()=>{if(saved && !restoring && Boolean(saved.read()?.open)!==card.open){try{saved.save({open:card.open});}catch{}}});
+    const unsubscribe=subscribeDocuments(restore);
+    cleanups.push(unsubscribe);
+    void progressKey('flashcard',[question,answer]).then(key=>{if(target.isConnected){saved=progressStore(key);restore();}});
   }
-  if(result.quiz)quiz(target,result.quiz);
+  if(result.quiz)cleanups.push(quiz(target,result.quiz));
   if(result.wheel)wheel(target,result.wheel);
   if(result.snippet){
     const {url,title,description}=result.snippet;
@@ -134,33 +173,36 @@ export function showDetails(target,result,write) {
   return ()=>cleanups.forEach(cleanup=>cleanup());
 }
 export function recordBook(tool,target,write) {
-  const key='toolbox:records:'+tool.path;
-  let records=[];
-  try { const data=JSON.parse(localStorage.getItem(key)??'[]');if(Array.isArray(data))records=data; } catch {}
-  function save(updated) {
-    localStorage.setItem(key,JSON.stringify(updated));
-    records=updated;
-    render();
-  }
+  const saved=documents('records:'+tool.path);
   function act(operation) {
     try {operation();} catch {write('This browser could not save changes.');}
   }
-  function render(){
+  function render() {
+    if(!target.isConnected)return;
     target.replaceChildren();
     const list=node('ul');list.className='record-list';
-    records.forEach((record,index)=>{
+    let records=[];
+    try {records=saved.read();} catch {write('Saved entries could not be read.');return;}
+    for(const record of records) {
       const item=node('li');
-      item.append(node('span',record.text));
+      item.append(node('span',record.data.text));
       if(tool.records.toggle) {
-        const mark=button(record.done?'Mark incomplete':'Mark complete',()=>act(()=>save(records.map((value,i)=>i===index?{...value,done:!value.done}:value))));
-        mark.setAttribute('aria-pressed',String(record.done));item.append(mark);
+        const mark=button(record.data.done?'Mark incomplete':'Mark complete',
+          ()=>act(()=>saved.put(record.id,{...record.data,done:!record.data.done})));
+        mark.setAttribute('aria-pressed',String(record.data.done));item.append(mark);
       }
-      item.append(button('Delete',()=>act(()=>save(records.filter((_,i)=>i!==index)))));
+      item.append(button('Delete',()=>act(()=>saved.remove(record.id))));
       list.append(item);
-    });
+    }
     target.append(list);
-    write(records.length?records.map(record=>(tool.records.toggle?(record.done?'✓ ':'○ '):'')+record.text).join('\n'):'No entries yet.');
+    write(records.length?records.map(record=>(tool.records.toggle?(record.data.done?'✓ ':'○ '):'')+record.data.text).join('\n'):'No entries yet.');
   }
   render();
-  return text=>{if(!String(text).trim())throw new Error('Enter an entry before saving.');save([...records,{text:String(text),done:false}]);};
+  const unsubscribe=subscribeDocuments(render);
+  const save=text=>{
+    if(!String(text).trim())throw new Error('Enter an entry before saving.');
+    saved.put(crypto.randomUUID(),{text:String(text),done:false});
+  };
+  save.dispose=unsubscribe;
+  return save;
 }

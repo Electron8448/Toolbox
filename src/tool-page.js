@@ -53,6 +53,7 @@ export function bindStandard(tool) {
   let dispose=()=>{};
   let run=0;
   const save=tool.records?recordBook(tool,details,write):null;
+  if(save)dispose=save.dispose;
   if(save)result.hidden=false;
   function updateFields() {
     for (const wrapper of form.querySelectorAll('[data-when]')) {

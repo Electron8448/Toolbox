@@ -1,3 +1,6 @@
+import { initializeAccount, subscribeAccount, accountState } from './account.js';
+import { accountPage, bindAccount } from './account-page.js';
+import { cloudState, subscribeDocuments } from './cloud-store.js';
 import { editorPage, bindEditor } from './categories/developer-tools/utilities/editor-ui.js';
 import { readmePage, bindReadme } from './readme-page.js';
 import { routePath, sitePath } from './routing.js';
@@ -209,8 +212,8 @@ function render() {
   main.className = path === '/' ? 'shell home' : 'shell inner';
   main.style.cssText = paletteStyle(tool?.group.path ?? group?.path ?? category?.path);
   main.innerHTML = category ? categoryPage(category) : toolPage ? toolPage.page(tool, breadcrumbs)
-    : group ? groupPage(group) : path === '/readme' ? readmePage(breadcrumbs) : path === '/search' ? searchPage() : homePage();
-  document.title = path === '/readme' ? 'README | Toolbox' : path === '/' ? 'Toolbox' : `${category?.name ?? group?.name ?? tool?.name ?? 'Search'} | Toolbox`;
+    : group ? groupPage(group) : path === '/account' ? accountPage(breadcrumbs) : path === '/readme' ? readmePage(breadcrumbs) : path === '/search' ? searchPage() : homePage();
+  document.title = path === '/account' ? 'Account | Toolbox' : path === '/readme' ? 'README | Toolbox' : path === '/' ? 'Toolbox' : `${category?.name ?? group?.name ?? tool?.name ?? 'Search'} | Toolbox`;
   sidebar.querySelectorAll('nav details').forEach(details => {
     const selected = tool?.category.path ?? group?.category.path ?? category?.path;
     if (selected === details.dataset.category) details.open = true;
@@ -225,6 +228,7 @@ function render() {
     try {localStorage.setItem('toolbox:recent',JSON.stringify([tool.path,...recentPaths().filter(path=>path!==tool.path)].slice(0,5)));} catch {}
   }
 
+  if (path === '/account') disposeTool=bindAccount();
   if (path === '/search') bindSearch();
   if (path === '/readme') bindReadme();
 }
@@ -278,3 +282,14 @@ window.addEventListener('popstate', () => {
   if (renderedURL !== location.pathname + location.search) render();
 });
 render();
+
+function renderAccountSummary() {
+  const {user}=accountState();
+  const name=user?.user_metadata?.display_name || user?.user_metadata?.full_name || user?.email || 'Guest';
+  document.querySelector('#account-name').textContent=name;
+  document.querySelector('#account-caption').textContent=user ? cloudState().message : 'Saved on this device';
+  document.querySelector('#account-avatar').textContent=name.slice(0,1).toUpperCase();
+}
+subscribeAccount(renderAccountSummary);
+subscribeDocuments(renderAccountSummary);
+void initializeAccount();
