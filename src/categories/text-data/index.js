@@ -4,7 +4,7 @@ const text=area();
 const perform=(name,description,run)=>entry(name,description,[text],({text})=>run(text));
 const sort=perform('Alphabetical Sorter','Sort nonblank lines alphabetically.',text=>items(text).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'})).join('\n'));
 const randomList=perform('Random List Picker','Pick an item from one item per line.',text=>pick(items(text)));
-function csv(text,delimiter) {
+export function csv(text,delimiter) {
   const rows=[];
   let row=[],value='',quoted=false,closed=false;
   function field(){row.push(value);value='';closed=false;}

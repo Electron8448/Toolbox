@@ -1,3 +1,4 @@
+import {documentConverters,fileDataConverters} from './file-converters.js';
 import {category,entry,n,select,format} from '../shared.js';
 import {timezone} from '../date-helpers.js';
 const conversion=(name,from,to,calculate,note)=>entry(name,'Convert '+from+' to '+to+'.',[n('value',from)],
@@ -5,7 +6,9 @@ const conversion=(name,from,to,calculate,note)=>entry(name,'Convert '+from+' to 
 const scale=(name,from,to,factor,note)=>conversion(name,from,to,value=>value*factor,note);
 const units={kg:1,g:0.001,lb:0.45359237,oz:0.028349523125};
 const binary='Uses decimal SI units (1 GB = 1,000 MB).';
-export default category('Converters','/converters','⇄','Convert common units and time zones.',[
+export default category('Converters','/converters','⇄','Convert documents, data, units and time zones.',[
+ ['Documents',documentConverters],
+ ['Data Files',fileDataConverters],
  ['Length',[
   scale('Metres to Feet Converter','Metres','ft',1/0.3048),
   scale('Kilometres to Miles Converter','Kilometres','mi',1/1.609344),

@@ -10,7 +10,7 @@
   · <a href="GITHUB-PAGES.md">Publish to GitHub Pages</a>
 </p>
 
-<p align="center"><strong>13 categories</strong> · <strong>57 subcategories</strong> · <strong>164 tools</strong></p>
+<p align="center"><strong>13 categories</strong> · <strong>59 subcategories</strong> · <strong>173 tools</strong></p>
 
 > To publish the website on GitHub Pages, follow the [branch deployment setup](GITHUB-PAGES.md).
 
@@ -101,6 +101,17 @@ Expand a category to browse its subcategories and tools.
 <details>
 <summary><strong>Converters</strong></summary>
 
+- **Documents**
+  - Markdown to EPUB Converter
+  - Markdown to HTML Converter
+  - Markdown to Plain Text Converter
+  - HTML to Plain Text Converter
+  - Plain Text to Markdown Converter
+- **Data Files**
+  - CSV to TSV Converter
+  - TSV to CSV Converter
+  - JSON to NDJSON Converter
+  - NDJSON to JSON Converter
 - **Length**
   - Metres to Feet Converter
   - Kilometres to Miles Converter

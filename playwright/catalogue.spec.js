@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {unzipSync,strFromU8} from '../src/vendor/fflate.mjs';
 import { expect, test } from '@playwright/test';
 import { tools } from '../src/categories/index.js';
 
@@ -9,6 +11,15 @@ const png = Buffer.from(
 );
 
 const examples = {
+  'markdown-to-html-converter':{input:{text:'# Hello'},output:/<h1>Hello<\/h1>/},
+  'markdown-to-plain-text-converter':{input:{text:'**Hello**'},output:'Hello'},
+  'html-to-plain-text-converter':{input:{text:'<p>Hello</p><script>hidden</script>'},output:'Hello'},
+  'plain-text-to-markdown-converter':{input:{text:'*Hello*'},output:'\\*Hello\\*'},
+  'csv-to-tsv-converter':{input:{text:'name,score\n"Ada, Jr.",10\n""'},output:'name\tscore\nAda, Jr.\t10\n""'},
+  'tsv-to-csv-converter':{input:{text:'name\tscore\nAda, Jr.\t10'},output:'name,score\n"Ada, Jr.",10'},
+  'json-to-ndjson-converter':{input:{text:'[{"score":10},{"score":20}]'},output:'{"score":10}\n{"score":20}'},
+  'ndjson-to-json-converter':{input:{text:'{"score":10}\n{"score":20}'},output:/"score": 20/},
+
   'maths-solver': {input:{problem:'32 ) 2,528'}, output:/Answer: 79/},
   'fraction-calculator': { input: { first: '1/2', second: '1/4' }, output: /3\/4/ },
   'fraction-to-decimal-converter': { input: { value: '1/4' }, output: '0.25' },
@@ -50,6 +61,32 @@ const examples = {
 };
 
 const custom = {
+  async 'markdown-to-epub-converter'(page) {
+    await page.getByLabel('Markdown file').setInputFiles({
+      name:'notes.md',mimeType:'text/markdown',buffer:Buffer.from('# A & B\n\n## Details\n\n**Useful** notes.\n\n<script>throw Error("test")</script>')
+    });
+    await page.getByLabel('Author',{exact:true}).fill('Ada');
+    await page.getByRole('button',{name:'Run tool',exact:true}).click();
+    const link=page.getByRole('link',{name:'Download EPUB',exact:true});
+    const pending=page.waitForEvent('download');
+    await link.click();
+    const download=await pending;
+    expect(download.suggestedFilename()).toBe('A & B.epub');
+    const bytes=await readFile(await download.path());
+    expect(bytes.toString('ascii',30,38)).toBe('mimetype');
+    expect(bytes.readUInt16LE(8)).toBe(0);
+    expect(bytes.readUInt16LE(28)).toBe(0);
+    const files=unzipSync(bytes);
+    expect(strFromU8(files.mimetype)).toBe('application/epub+zip');
+    expect(files['EPUB/cover.xhtml']).toBeUndefined();
+    const documents=Object.entries(files).filter(([name])=>/\.(xml|opf|xhtml)$/.test(name)).map(([,value])=>strFromU8(value));
+    expect(await page.evaluate(values=>values.every(value=>!new DOMParser().parseFromString(value,'application/xml').querySelector('parsererror')),documents)).toBe(true);
+    expect(strFromU8(files['EPUB/package.opf'])).toContain('<dc:creator>Ada</dc:creator>');
+    expect(strFromU8(files['EPUB/book.xhtml'])).toContain('<strong>Useful</strong>');
+    expect(strFromU8(files['EPUB/book.xhtml'])).not.toContain('<script>');
+    expect(strFromU8(files['EPUB/nav.xhtml'])).toContain('book.xhtml#heading-2');
+  },
+
   async 'fraction-simplifier'(page) {
     await page.getByRole('textbox', { name: 'Search for a fraction' }).fill('6/12');
     await page.getByRole('button', { name: 'Search', exact: true }).click();
@@ -152,5 +189,32 @@ for (const tool of tools) {
     await expect(page.getByRole('heading', { name: tool.name, exact: true, level: 1 })).toBeVisible();
     if (custom[slug]) await custom[slug](page);
     else await runStandardTool(page, tool, slug);
+  });
+}
+
+for (const [type,extension] of [['png','png'],['jpeg','jpg']]) {
+  test('EPUB includes an uploaded '+type+' cover as its first page', async ({page})=>{
+    await page.goto('/converters/documents/markdown-to-epub-converter');
+    await page.getByLabel('Or paste Markdown').fill('# Covered book');
+    const data=await page.evaluate(type=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=40;
+      canvas.height=60;
+      canvas.getContext('2d').fillRect(0,0,40,60);
+      return canvas.toDataURL('image/'+type).split(',')[1];
+    },type);
+    const bytes=Buffer.from(data,'base64');
+    await page.getByLabel('Cover image (optional)',{exact:true}).setInputFiles({
+      name:'front.'+extension,mimeType:'image/'+type,buffer:bytes
+    });
+    await page.getByRole('button',{name:'Run tool',exact:true}).click();
+    const pending=page.waitForEvent('download');
+    await page.getByRole('link',{name:'Download EPUB',exact:true}).click();
+    const download=await pending;
+    const files=unzipSync(await readFile(await download.path()));
+    expect(Buffer.from(files['EPUB/cover.'+extension])).toEqual(bytes);
+    expect(strFromU8(files['EPUB/package.opf'])).toContain('href="cover.'+extension+'" media-type="image/'+type+'" properties="cover-image"');
+    expect(strFromU8(files['EPUB/package.opf'])).toContain('<spine><itemref idref="cover-page"/><itemref idref="book"/>');
+    expect(strFromU8(files['EPUB/cover.xhtml'])).toContain('<img src="cover.'+extension+'" alt="Cover of Covered book"');
   });
 }
